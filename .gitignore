@@ -1,0 +1,16 @@
+.env
+.env.local
+.env.development
+venv/
+.venv/
+env/
+anayasa_db/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+htmlcov/
+.pytest_cache/
+_Store
+Thumbs.db
