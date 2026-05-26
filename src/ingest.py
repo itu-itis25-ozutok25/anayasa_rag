@@ -50,7 +50,7 @@ def anayasa_maddelerine_ayir(saf_metin):
     return maddeler_sozlugu
 
 if __name__ == "__main__":
-    ANAYASA_YOLU = r"C:\Users\Metin\Desktop\anayasa_rag_projesi\data\anayasa.pdf"
+    ANAYASA_YOLU = os.path.join("data", "anayasa.pdf")
     
     try:
         saf_metin = pdf_metin_oku(ANAYASA_YOLU)
