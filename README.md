@@ -9,7 +9,7 @@ Anayasa üzerinde çalışan,akıllı hukuk soru-cevap asistanı.
 - **Vektör Veritabanı:** ChromaDB 
 - **LLM:** Claude (Anthropic API)
 - **Embedding:** ??
-- **Arayüz:** ??
+- **Arayüz:** Geliştirilecek
 
 ---
 ##Kurulum ve Çalıştırma
