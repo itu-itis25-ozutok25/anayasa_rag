@@ -21,8 +21,6 @@ def chromadb_vektorlestir_ve_yukle(maddeler, db_dizini="./anayasa_chroma_db"):
     client = chromadb.PersistentClient(path=db_dizini)
     
     print("2. Türkçe destekli Embedding Modeli yükleniyor (intfloat/multilingual-e5-base)...")
-    # Bu model Türkçe hukuki metinlerin anlamsal ilişkilerini çok iyi yakalar.
-    # İlk çalıştırmada modeli internetten indireceği için biraz bekletebilir (yaklaşık 1GB).
     e5_embedding_fonksiyonu = embedding_functions.SentenceTransformerEmbeddingFunction(
         model_name="intfloat/multilingual-e5-base"
     )
@@ -43,9 +41,7 @@ def chromadb_vektorlestir_ve_yukle(maddeler, db_dizini="./anayasa_chroma_db"):
 
     print(f"4. {len(maddeler)} adet hukuki birim hazırlanıyor...")
     
-    # Döngünün başına 'idx, ' ekledik ve 'maddeler'i 'enumerate()' içine aldık:
     for idx, madde in enumerate(maddeler):
-        # ÖNEMLİ: Multilingual-E5 modeli, dökümanların başına 'passage: ' eklenmesini şart koşar.
         documents.append(f"passage: {madde['text']}")
         
         # Metadata içindeki 'dipnotlar' sözlüğü ChromaDB için düzleştirilmelidir (flatten).
@@ -56,13 +52,10 @@ def chromadb_vektorlestir_ve_yukle(maddeler, db_dizini="./anayasa_chroma_db"):
         orjinal_id = madde['id']
         gecerli_id = orjinal_id
         
-        # Artık idx tanımlı olduğu için burası kusursuz çalışacak:
         if gecerli_id in gorulen_idler:
-            gecerli_id = f"{orjinal_id}_muko_{idx}" # Örn: ID_MADDE_4_muko_185
+            gecerli_id = f"{orjinal_id}_muko_{idx}" # Kanuna işlenmeyen hükümlerdeki maddelere benzersiz ID oluşturmak için indeks ekliyoruz
             
         gorulen_idler.add(gecerli_id)
-        
-        # DÜZELTME: Veritabanına ham ID'yi değil, ürettiğimiz benzersiz 'gecerli_id'yi ekliyoruz:
         ids.append(gecerli_id)
     
     # 5. Veritabanına Toplu Yükleme (Upsert: Varsa Güncelle, Yoksa Ekle)
@@ -78,7 +71,6 @@ def chromadb_vektorlestir_ve_yukle(maddeler, db_dizini="./anayasa_chroma_db"):
 
 def test_sorgusu_yap(koleksiyon, soru, limit=2):
     """Veritabanının çalışıp çalışmadığını test etmek için hızlı bir arama yapar."""
-    # ÖNEMLİ: Multilingual-E5 modelinde soruların başına 'query: ' eklenmelidir.
     formatli_soru = f"query: {soru}"
     
     sonuclar = koleksiyon.query(

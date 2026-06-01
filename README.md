@@ -17,7 +17,7 @@ Anayasa üzerinde çalışan,akıllı hukuk soru-cevap asistanı.
 
 //Repoyu klonlayıp dosyaya gidin
 
-git clone (buraya daha sonra github linkini koyucaz unutturma)
+git clone https://github.com/metn-u/anayasa-rag-projesi.git
 
 cd anayasa-hukuku-rag
 
